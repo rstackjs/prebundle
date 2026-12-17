@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'rstack/test';
 import { prepareDist } from '@rstackjs/test-utils';
+import fsExtraTypes from '@types/fs-extra/package.json' with { type: 'json' };
 import { execFile } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -44,7 +45,7 @@ const targetPackages: TargetPackage[] = [
 const bundledPaths = new Map<string, string>();
 
 beforeAll(async () => {
-  for (const { name } of [...targetPackages, { name: 'prettier' }]) {
+  for (const { name } of [...targetPackages, { name: 'fs-extra/esm' }]) {
     const distPath = join(process.cwd(), 'compiled', name);
     bundledPaths.set(name, distPath);
     await prepareDist(distPath);
@@ -67,13 +68,13 @@ describe('prebundle integration smoke tests', () => {
     await assertBundledPackage('@astrojs/sitemap');
   });
 
-  it('omits the package name and version for dtsOnly output', () => {
-    const distPath = bundledPaths.get('prettier')!;
+  it('preserves the source package name and version for dtsOnly output', () => {
+    const distPath = bundledPaths.get('fs-extra/esm')!;
     const pkg = JSON.parse(
       readFileSync(join(distPath, 'package.json'), 'utf8'),
     );
-    expect(pkg).not.toHaveProperty('name');
-    expect(pkg).not.toHaveProperty('version');
+    expect(pkg.name).toBe(fsExtraTypes.name);
+    expect(pkg.version).toBe(fsExtraTypes.version);
     expect(existsSync(join(distPath, pkg.types))).toBe(true);
   });
 });

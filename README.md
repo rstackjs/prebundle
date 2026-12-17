@@ -217,7 +217,7 @@ export default {
 
 Bundle only type declarations. Defaults to `false`.
 
-When enabled, the generated `package.json` omits `name` and `version` by default so that security scanners don't mistake declarations for a bundled runtime dependency. You can include these fields explicitly with [`packageJsonField`](#packagejsonfield).
+The generated `package.json` keeps the `name` and `version` of the package at `task.depPath`, even when [`beforeBundle`](#beforebundle) points it to a separate types package.
 
 ```ts
 // prebundle.config.mjs
