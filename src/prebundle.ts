@@ -201,7 +201,7 @@ function emitPackageJson(
     ...task.packageJsonField,
   ]);
 
-  if (task.depName !== pickedPackageJson.name) {
+  if (!task.dtsOnly && task.depName !== pickedPackageJson.name) {
     pickedPackageJson.name = task.depName;
   }
 

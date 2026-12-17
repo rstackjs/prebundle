@@ -215,7 +215,9 @@ export default {
 
 ### dtsOnly
 
-Only bundle the dts files, default `false`.
+Bundle only type declarations. Defaults to `false`.
+
+The generated `package.json` keeps the `name` and `version` of the package at `task.depPath`, even when [`beforeBundle`](#beforebundle) points it to a separate types package.
 
 ```ts
 // prebundle.config.mjs
@@ -223,7 +225,7 @@ export default {
   dependencies: [
     {
       name: 'foo',
-      dtsOnly: 'true',
+      dtsOnly: true,
     },
   ],
 };
