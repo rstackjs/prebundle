@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'rstack/test';
 import { prepareDist } from '@rstackjs/test-utils';
 import { execFile } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
@@ -44,9 +44,9 @@ const targetPackages: TargetPackage[] = [
 const bundledPaths = new Map<string, string>();
 
 beforeAll(async () => {
-  for (const target of targetPackages) {
-    const distPath = join(process.cwd(), 'compiled', target.name);
-    bundledPaths.set(target.name, distPath);
+  for (const { name } of [...targetPackages, { name: 'prettier' }]) {
+    const distPath = join(process.cwd(), 'compiled', name);
+    bundledPaths.set(name, distPath);
     await prepareDist(distPath);
   }
   await runPrebundle();
@@ -65,6 +65,16 @@ describe('prebundle integration smoke tests', () => {
 
   it('@astrojs/sitemap bundles the expected artifacts', async () => {
     await assertBundledPackage('@astrojs/sitemap');
+  });
+
+  it('omits the package name and version for dtsOnly output', () => {
+    const distPath = bundledPaths.get('prettier')!;
+    const pkg = JSON.parse(
+      readFileSync(join(distPath, 'package.json'), 'utf8'),
+    );
+    expect(pkg).not.toHaveProperty('name');
+    expect(pkg).not.toHaveProperty('version');
+    expect(existsSync(join(distPath, pkg.types))).toBe(true);
   });
 });
 

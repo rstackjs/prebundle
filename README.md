@@ -215,7 +215,9 @@ export default {
 
 ### dtsOnly
 
-Only bundle the dts files, default `false`.
+Bundle only type declarations. Defaults to `false`.
+
+When enabled, the generated `package.json` omits `name` and `version` by default so that security scanners don't mistake declarations for a bundled runtime dependency. You can include these fields explicitly with [`packageJsonField`](#packagejsonfield).
 
 ```ts
 // prebundle.config.mjs
@@ -223,7 +225,7 @@ export default {
   dependencies: [
     {
       name: 'foo',
-      dtsOnly: 'true',
+      dtsOnly: true,
     },
   ],
 };

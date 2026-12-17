@@ -9,5 +9,10 @@ export default {
       name: '@astrojs/sitemap',
       target: 'es2020',
     },
+    {
+      name: 'prettier',
+      dtsOnly: true,
+      copyDts: true,
+    },
   ],
 };

@@ -192,16 +192,16 @@ function emitPackageJson(
   const packageJson = fs.readJsonSync(packageJsonPath, 'utf-8');
   const outputPath = join(task.distPath, 'package.json');
 
+  // Avoid identifying declarations as a bundled runtime dependency.
+  const defaultFields = task.dtsOnly
+    ? ['author', 'funding', 'license']
+    : ['name', 'author', 'version', 'funding', 'license'];
   const pickedPackageJson = pick(packageJson, [
-    'name',
-    'author',
-    'version',
-    'funding',
-    'license',
+    ...defaultFields,
     ...task.packageJsonField,
   ]);
 
-  if (task.depName !== pickedPackageJson.name) {
+  if (!task.dtsOnly) {
     pickedPackageJson.name = task.depName;
   }
 
