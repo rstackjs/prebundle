@@ -36,6 +36,10 @@ npx prebundle <pkgName>
 npx prebundle commander
 ```
 
+## TypeScript 7
+
+Prebundle includes [`@typescript/typescript6`](https://www.npmjs.com/package/@typescript/typescript6) so TypeScript 7 projects can bundle declaration files without installing a separate compatibility package.
+
 ## Dependency Config
 
 Supported dependency config:
