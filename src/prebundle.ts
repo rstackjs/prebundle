@@ -162,7 +162,6 @@ async function emitDts(task: ParsedTask, externals: Record<string, string>) {
             // Avoid extra work
             checkJs: false,
             // Ensure we can parse the latest code
-            // @ts-expect-error rollup-plugin-dts accepts task target values.
             target: task.target,
           },
         }),
